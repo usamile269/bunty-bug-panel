@@ -308,3 +308,54 @@ function errorState(text, iconName = "system") {
 function pillClass(status) {
     return (status || "disconnected").toLowerCase();
 }
+
+
+// ---------- PERFORMANCE (no design/behaviour change) ----------
+(function () {
+    if (window.__buntyPerf) return;
+    window.__buntyPerf = true;
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    // Pause animations while the tab is hidden.
+    document.addEventListener("visibilitychange", () => {
+        document.body.classList.toggle("perf-hidden", document.hidden);
+    });
+    // Pause infinite animations that are scrolled off-screen; resume in view.
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries) e.target.classList.toggle("perf-offscreen", !e.isIntersecting);
+        }, { rootMargin: "120px" });
+        const seen = new WeakSet();
+        const scan = () => idle(() => {
+            document.querySelectorAll("body *").forEach((el) => {
+                if (seen.has(el)) return;
+                seen.add(el);
+                const s = getComputedStyle(el);
+                if (s.animationName !== "none" && s.animationIterationCount === "infinite") io.observe(el);
+            });
+        });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan, { once: true });
+        else scan();
+        // Pick up animated elements added later, debounced so it stays cheap.
+        let t;
+        new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 600); })
+            .observe(document.documentElement, { childList: true, subtree: true });
+    }
+    // Decode images off the main thread; lazy-load only far-below-fold ones.
+    idle(() => document.querySelectorAll("img").forEach((img) => {
+        img.decoding = "async";
+        if (!img.hasAttribute("loading") && img.getBoundingClientRect().top > innerHeight * 1.5) img.loading = "lazy";
+    }));
+    // Prefetch same-site pages on hover/touch so navigation feels instant.
+    const prefetched = new Set();
+    const prefetch = (a) => {
+        if (!a || prefetched.has(a.href)) return;
+        const u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || !/\.html$/.test(u.pathname)) return;
+        prefetched.add(a.href);
+        const l = document.createElement("link");
+        l.rel = "prefetch"; l.href = u.href;
+        document.head.appendChild(l);
+    };
+    document.addEventListener("pointerover", (e) => prefetch(e.target.closest && e.target.closest("a[href]")), { passive: true });
+    document.addEventListener("touchstart", (e) => prefetch(e.target.closest && e.target.closest("a[href]")), { passive: true });
+})();
