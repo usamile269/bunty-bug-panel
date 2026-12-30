@@ -3476,3 +3476,7 @@ button, .btn, .sidebar-link, .nav-box, .back-btn, .menu-toggle { touch-action: m
   .account-banner.has-image { min-height: 320px; }
   .account-banner .banner-subtitle { margin-bottom: 0; }
 }
+
+/* Let the banner grow with its content instead of clipping the meta line */
+.account-banner .banner-content { position: relative; inset: auto; padding: 24px; box-sizing: border-box; }
+.account-banner .banner-welcome { margin-top: 20px; }
