@@ -3480,3 +3480,20 @@ button, .btn, .sidebar-link, .nav-box, .back-btn, .menu-toggle { touch-action: m
 /* Let the banner grow with its content instead of clipping the meta line */
 .account-banner .banner-content { position: relative; inset: auto; padding: 24px; box-sizing: border-box; }
 .account-banner .banner-welcome { margin-top: 20px; }
+
+/* Performance only: no visual/design changes. Pause unseen animations and
+   keep transitions on compositor-friendly properties. */
+.perf-offscreen, .perf-offscreen *, .perf-offscreen *::before, .perf-offscreen *::after,
+body.perf-hidden *, body.perf-hidden *::before, body.perf-hidden *::after {
+    animation-play-state: paused !important;
+}
+
+a, button, input, select, textarea, .btn, .card, .glass {
+    transition-property: transform, opacity, color, background-color, border-color, box-shadow;
+}
+@media (hover: none) and (pointer: coarse) {
+    .glass, .card, .auth-card, .sidebar, .topbar, .modal-card {
+        -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+        backdrop-filter: blur(8px) saturate(130%) !important;
+    }
+}
