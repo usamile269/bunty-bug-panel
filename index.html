@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunty Bug Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0b1020;color:#eef2ff}
+header{padding:28px 20px;background:linear-gradient(135deg,#4f46e5,#ec4899);text-align:center}
+h1{margin:0;font-size:clamp(28px,6vw,48px)}header p{opacity:.9}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.card{background:#151b33;border:1px solid #26305a;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0005}
+.card b{font-size:30px;display:block}.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #33407a;background:#0f1530;color:#fff;font-size:15px}
+button{background:#6366f1;border:0;font-weight:700;cursor:pointer}button:hover{background:#818cf8}
+.bug{background:#0f1530;border:1px solid #26305a;border-left:5px solid #f59e0b;border-radius:12px;padding:14px;margin:10px 0}
+.bug.done{opacity:.55;border-left-color:#22c55e}.tag{display:inline-block;padding:3px 9px;border-radius:99px;background:#312e81;font-size:12px;margin-right:6px}
+.actions{display:flex;gap:8px}.actions button{width:auto;padding:8px 12px}.del{background:#dc2626}.ok{background:#16a34a}
+footer{text-align:center;opacity:.7;padding:24px}
+</style>
+</head>
+<body>
+<header><h1>🐛 Bunty Bug Panel</h1><p>Report, track and fix bugs — fast and simple.</p></header>
+<div class="wrap">
+<div class="stats">
+<div class="card">Total Bugs<b id="total">0</b></div>
+<div class="card">Open<b id="open">0</b></div>
+<div class="card">Fixed<b id="fixed">0</b></div>
+<div class="card">Critical<b id="critical">0</b></div>
+</div>
+<div class="grid">
+<section class="card"><h2>➕ Report a Bug</h2>
+<form id="form">
+<input id="title" placeholder="Bug title *" required>
+<select id="severity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+<input id="reporter" placeholder="Your name">
+<textarea id="desc" rows="4" placeholder="Describe the bug..."></textarea>
+<button>Add Bug</button>
+</form></section>
+<section class="card"><h2>📋 Bugs</h2>
+<select id="filter"><option value="all">All</option><option value="open">Open</option><option value="fixed">Fixed</option></select>
+<div id="list"></div>
+</section>
+</div></div>
+<footer>Bunty Bug Panel • Built by Ahmad x Bunty</footer>
+<script>
+let bugs=JSON.parse(localStorage.getItem('buntyBugs')||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('buntyBugs',JSON.stringify(bugs));render()}
+function render(){
+ $('total').textContent=bugs.length;
+ $('open').textContent=bugs.filter(b=>!b.done).length;
+ $('fixed').textContent=bugs.filter(b=>b.done).length;
+ $('critical').textContent=bugs.filter(b=>b.severity=='Critical'&&!b.done).length;
+ let f=$('filter').value;
+ let items=bugs.filter(b=>f=='all'||(f=='fixed')==b.done);
+ $('list').innerHTML=items.length?items.map(b=>`<div class="bug ${b.done?'done':''}"><h3>${b.title}</h3><span class="tag">${b.severity}</span><span class="tag">${b.done?'Fixed':'Open'}</span><p>${b.desc||''}</p><small>By ${b.reporter||'Anonymous'} • ${b.date}</small><div class="actions"><button class="ok" onclick="toggle(${b.id})">${b.done?'Reopen':'Mark Fixed'}</button><button class="del" onclick="del(${b.id})">Delete</button></div></div>`).join(''):'<p>No bugs here. 🎉</p>';
+}
+window.toggle=id=>{let b=bugs.find(x=>x.id==id);b.done=!b.done;save()};
+window.del=id=>{bugs=bugs.filter(x=>x.id!=id);save()};
+$('filter').onchange=render;
+$('form').onsubmit=e=>{e.preventDefault();bugs.unshift({id:Date.now(),title:$('title').value,severity:$('severity').value,reporter:$('reporter').value,desc:$('desc').value,done:false,date:new Date().toLocaleDateString()});e.target.reset();save()};
+render();
+</script>
+</body>
+</html>
