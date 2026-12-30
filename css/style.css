@@ -3467,3 +3467,12 @@ button, .btn, .sidebar-link, .nav-box, .back-btn, .menu-toggle { touch-action: m
     color: #180713;
     background: #ff91c9;
 }
+
+
+/* Dashboard header: keep welcome/meta in flow so they never overlap the subtitle */
+.account-banner .banner-welcome { position: static; margin-top: auto; }
+.account-banner .banner-meta { position: static; }
+@media (max-width: 640px) {
+  .account-banner.has-image { min-height: 320px; }
+  .account-banner .banner-subtitle { margin-bottom: 0; }
+}
