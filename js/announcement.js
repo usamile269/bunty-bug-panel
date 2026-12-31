@@ -67,7 +67,7 @@
       authCard.parentNode.insertBefore(banner, authCard);
       return true;
     }
-    var host = document.querySelector("main, .main-content, .content, .dashboard, #app");
+    var host = document.querySelector("main, .main-content, #app");
     if (host) {
       host.insertBefore(banner, host.firstChild);
       return true;
