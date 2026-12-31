@@ -8,7 +8,7 @@
     var style = document.createElement("style");
     style.id = "announcement-banner-style";
     style.textContent =
-      ".announcement-banner{display:flex;gap:12px;align-items:flex-start;" +
+      ".announcement-banner{display:flex;order:-1;grid-column:1/-1;gap:12px;align-items:flex-start;" +
       "background:var(--glass,rgba(255,255,255,.06));" +
       "border:1px solid var(--glass-border,rgba(255,255,255,.12));" +
       "border-left:3px solid var(--warning,#f59e0b);" +
