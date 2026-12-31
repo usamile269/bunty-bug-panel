@@ -103,7 +103,7 @@
     window.setTimeout(() => {
         document.body.classList.remove("auth-boot");
         document.getElementById("login-splash").setAttribute("hidden", "hidden");
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2500);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700);
 
     const form = document.getElementById("login-form");
     const errorEl = document.getElementById("auth-error");
