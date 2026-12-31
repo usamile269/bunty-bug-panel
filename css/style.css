@@ -3502,4 +3502,4 @@ a, button, input, select, textarea, .btn, .card, .glass {
 .topbar { position: relative; z-index: 1000; }
 .theme-menu-wrap { position: relative; z-index: 1001; }
 .theme-menu { z-index: 1002; }
-@media (max-width: 640px) { .theme-menu { max-width: 92vw; max-height: 80dvh; overflow-y: auto; } }
+@media (max-width: 640px) { .theme-menu { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; max-width: none; max-height: 80dvh; overflow-y: auto; } }
