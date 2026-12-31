@@ -44,7 +44,7 @@
 <script src="/js/api.js?v=20261107-bunty-vercel-black"></script>
 <script>
     async function renderPricing() {
-        const brand = await loadBranding() || window.__BRAND__ || {};
+        const pricingPromise = api('/system/pricing').catch(() => null); const brand = await loadBranding() || window.__BRAND__ || {};
         const brandTitle = document.getElementById("brand-title");
         const brandSubtitle = document.getElementById("brand-subtitle");
         const brandIcon = document.getElementById("brand-icon");
@@ -53,7 +53,7 @@
         const channelLink = document.getElementById("channel-link");
         const ownerLink = document.getElementById("owner-link");
         channelLink.href = brand.telegramChannel || "#";
-        ownerLink.href = brand.telegramOwnerContact || "#";
+        ownerLink.href = brand.telegramOwnerContact ? (String(brand.telegramOwnerContact).trim().startsWith('@') ? 'https://t.me/' + String(brand.telegramOwnerContact).trim().slice(1) : brand.telegramOwnerContact) : "#";
         channelLink.hidden = !brand.telegramChannel;
         ownerLink.hidden = !brand.telegramOwnerContact;
 
@@ -72,8 +72,8 @@
 
         let pricing = { plans: {} };
         try {
-            const data = await api('/system/pricing');
-            pricing = data.pricing || pricing;
+            const data = await pricingPromise;
+            pricing = (data && data.pricing) || pricing;
         } catch (error) {
             console.warn('Failed to load pricing', error);
         }
@@ -88,7 +88,7 @@
         const cards = planGroups.map(({ key, title, note, plans: sourcePlans }) => {
             const plans = Array.isArray(sourcePlans) ? sourcePlans : [];
             const rows = plans.length ? `<li><span>Access</span><strong>Permanent</strong></li><li><span>Payment</span><strong>One time</strong></li>` : `<li><span>Custom</span><strong>Contact owner</strong></li>`;
-            const orderUrl = brand.telegramOwnerContact || brand.telegramChannel || "";
+            const rawOrder = String(brand.telegramOwnerContact || brand.telegramChannel || "").trim(); const orderUrl = rawOrder.startsWith('@') ? 'https://t.me/' + rawOrder.slice(1) : (/^[A-Za-z0-9_]{5,}$/.test(rawOrder) ? 'https://t.me/' + rawOrder : rawOrder);
             const label = orderUrl ? `Order ${title}` : 'Owner contact unavailable';
             return `
                 <article class="card pricing-card ${key === 'LIFETIME' ? 'featured' : ''}">
@@ -113,7 +113,7 @@
                     window.location.href = href;
                     return;
                 }
-                window.location.href = '/index.html';
+                window.open('https://t.me/butyxahmad', '_blank', 'noopener');
             });
         });
 
