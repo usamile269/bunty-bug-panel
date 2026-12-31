@@ -753,7 +753,7 @@ body::after {
         radial-gradient(520px circle at 50% 42%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
         linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 100%);
     color: var(--text);
-    animation: splash-exit .5s cubic-bezier(.76,0,.24,1) 2s forwards;
+    animation: splash-exit .35s cubic-bezier(.76,0,.24,1) .45s forwards;
 }
 .login-splash::before {
     content: "";
@@ -3500,6 +3500,6 @@ a, button, input, select, textarea, .btn, .card, .glass {
 
 /* Mobile theme menu: keep dropdown above page cards (design unchanged) */
 .topbar { position: relative; z-index: 1000; }
-.theme-wrap { position: relative; z-index: 1001; }
+.theme-menu-wrap { position: relative; z-index: 1001; }
 .theme-menu { z-index: 1002; }
 @media (max-width: 640px) { .theme-menu { max-width: 92vw; max-height: 80dvh; overflow-y: auto; } }
