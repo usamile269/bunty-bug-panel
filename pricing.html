@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing - Bunty Bug Panel</title>
-<link rel="stylesheet" href="/css/style.css?v=20261107-bunty-vercel-black">
+<link rel="stylesheet" href="/css/style.css?v=20261231-theme-fix">
 </head>
 <body>
 <div class="pricing-shell">
@@ -106,7 +106,7 @@
             button.addEventListener('click', () => {
                 const href = button.dataset.orderLink;
                 if (href && /^https?:\/\//.test(href)) {
-                    window.open(href, '_blank', 'noopener');
+                    window.location.href = href;
                     return;
                 }
                 if (href && href.startsWith('tg:')) {
