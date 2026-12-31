@@ -111,3 +111,15 @@
     load();
   }
 })();
+
+// Dashboard render ke baad banner ko main ke top par rakho.
+(function () {
+  var n = 0;
+  var timer = setInterval(function () {
+    n++;
+    var b = document.querySelector(".announcement-banner");
+    var m = document.querySelector("main");
+    if (b && m && b.parentNode !== m) m.insertBefore(b, m.firstChild);
+    if (n > 20) clearInterval(timer);
+  }, 500);
+})();
