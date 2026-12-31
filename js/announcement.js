@@ -89,7 +89,7 @@
     if (!place(banner)) return;
     var tries = 0;
     var observer = new MutationObserver(function () {
-      if (!document.contains(banner) && tries < 20) {
+      var mainEl = document.querySelector("main"); if ((!document.contains(banner) || (mainEl && banner.parentNode !== mainEl)) && tries < 50) {
         tries++;
         place(banner);
       }
