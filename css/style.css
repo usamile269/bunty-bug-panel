@@ -3497,3 +3497,9 @@ a, button, input, select, textarea, .btn, .card, .glass {
         backdrop-filter: blur(8px) saturate(130%) !important;
     }
 }
+
+/* Mobile theme menu: keep dropdown above page cards (design unchanged) */
+.topbar { position: relative; z-index: 1000; }
+.theme-wrap { position: relative; z-index: 1001; }
+.theme-menu { z-index: 1002; }
+@media (max-width: 640px) { .theme-menu { max-width: 92vw; max-height: 80dvh; overflow-y: auto; } }
